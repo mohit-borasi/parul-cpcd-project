@@ -1,0 +1,31 @@
+name: Artifact
+
+on: push
+
+jobs:
+   Build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: creare Artifact
+          run: |
+            mkdir dist
+            echo "put code in runner machine" > dist/index.html
+
+        - name: upload or save
+          uses: actions/upload-artifact@v4
+          with:
+            name: my_file
+            path: dist/
+
+   Downloaded:
+       runs-on: ubuntu-latest
+       needs: Build
+       steps:
+         - name: download file 
+           uses: actions/download-artifact@v4
+           with:
+             name: my_file
+             path: download_file/
+
+         - name: check code
+           run: cat download_file/index.html
